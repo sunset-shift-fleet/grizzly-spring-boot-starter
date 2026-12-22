@@ -3,7 +3,6 @@ package be.dabla.boot.grizzly.jsp;
 import be.dabla.boot.grizzly.config.GrizzlyProperties;
 
 import java.io.File;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -38,7 +37,7 @@ import static be.dabla.boot.grizzly.jsp.Constants.DEFAULT_JSP_SERVLET_BEAN_NAME;
 import static be.dabla.boot.grizzly.jsp.Constants.DEFAULT_JSP_SERVLET_REGISTRATION_BEAN_NAME;
 import static java.lang.Class.forName;
 import static java.lang.System.getProperty;
-import static java.nio.file.Paths.get;
+import static java.nio.file.Path.of;
 import static java.util.Arrays.asList;
 import static java.util.Optional.ofNullable;
 import static javax.servlet.jsp.JspFactory.setDefaultFactory;
@@ -138,7 +137,7 @@ public class JspServletAutoConfiguration {
             return ofNullable(grizzlyProperties.getJsp().getTemporaryDirectory())
                   .orElseGet(() -> ofNullable(getProperty("scratchdir"))
                   .orElseGet(() -> ofNullable(getProperty("java.io.tmpdir"))
-                  .orElseGet(() -> get(".").toAbsolutePath().normalize().toString())));
+                  .orElseGet(() -> of(".").toAbsolutePath().normalize().toString())));
         }
     }
 }
